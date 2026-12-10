@@ -607,6 +607,36 @@ function loadDB(){
 }
 function persist(){ try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(DB)); }catch(e){ console.error(e); } }
 
+/* Backup & pulihkan seluruh data workspace (localStorage) */
+function exportWorkspaceData(){
+  try{
+    var raw=localStorage.getItem(STORAGE_KEY);
+    if(!raw){ showToast('Belum ada data untuk dibackup','err'); return; }
+    var blob=new Blob([raw],{type:'application/json'});
+    var url=URL.createObjectURL(blob);
+    var a=document.createElement('a');
+    a.href=url; a.download='supersub-backup-'+todayISO()+'.json';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function(){ try{ URL.revokeObjectURL(url); }catch(e){} },1500);
+    showToast('Backup data berhasil diunduh','ok');
+  }catch(e){ showToast('Gagal backup: '+(e&&e.message||e),'err'); }
+}
+function importWorkspaceData(file){
+  if(!file){ return; }
+  var fr=new FileReader();
+  fr.onload=function(){
+    try{
+      var parsed=JSON.parse(fr.result);
+      if(!parsed || typeof parsed!=='object') throw new Error('format tidak valid');
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
+      showToast('Data berhasil dipulihkan. Memuat ulang...','ok');
+      setTimeout(function(){ location.reload(); },800);
+    }catch(e){ showToast('File backup tidak valid: '+(e&&e.message||e),'err'); }
+  };
+  fr.onerror=function(){ showToast('Gagal membaca file backup','err'); };
+  fr.readAsText(file);
+}
+
 /* =========================================================
    STATE
    ========================================================= */
@@ -2307,6 +2337,15 @@ function renderSettings(){
       </div>
       <button class="btn btn-sm" id="kpi-save" style="margin-top:12px;">Simpan Target</button>
     </div>
+    <div class="card card-pad" style="margin-bottom:14px;border-color:var(--good);">
+      <div class="section-title" style="margin-bottom:10px;"><h2 style="font-size:14px;">💾 Backup &amp; Pulihkan Data</h2></div>
+      <p class="cell-muted" style="margin:0 0 10px;">Data workspace tersimpan di browser ini (localStorage). Unduh backup untuk memindahkan data ke browser/perangkat lain atau sebagai cadangan, lalu pulihkan dari file backup kapan saja.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-outline btn-sm" id="data-export">⬇️ Unduh Backup Data</button>
+        <button class="btn btn-outline btn-sm" id="data-import">⬆️ Pulihkan dari Backup</button>
+        <input type="file" id="data-import-file" accept="application/json,.json" style="display:none;">
+      </div>
+    </div>
     <div class="card card-pad" style="border-color:var(--bad);">
       <div class="section-title" style="margin-bottom:10px;"><h2 style="font-size:14px;">⚠️ Reset Data</h2></div>
       <p class="cell-muted" style="margin:0 0 10px;">Hapus semua data tersimpan di browser ini lalu muat ulang data contoh.</p>
@@ -2330,6 +2369,9 @@ function renderSettings(){
       location.reload();
     });
   };
+  $('data-export').onclick=exportWorkspaceData;
+  $('data-import').onclick=function(){ var f=$('data-import-file'); if(f) f.click(); };
+  $('data-import-file').onchange=function(e){ var file=e.target.files&&e.target.files[0]; if(file) importWorkspaceData(file); };
   el.querySelectorAll('[data-add]').forEach(btn=>{
     btn.onclick=function(){
       var k=btn.dataset.add, inp=$(k+'-in'), val=inp.value.trim();
