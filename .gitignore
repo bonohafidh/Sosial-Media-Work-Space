@@ -1,0 +1,5 @@
+# Hanya file web yang di-track. Semua file lain (PSD, PDF, backup JSON, dll) diabaikan.
+*
+!.gitignore
+!index.html
+!deploy.ps1
