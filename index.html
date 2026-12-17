@@ -514,6 +514,9 @@ function defaultData(){
       platformList:['Instagram','TikTok','Facebook','YouTube'],
       formatList:['Reel','Carousel','Static','Story','TikTok Video','Live'],
       pillarList:['Education','Product','Lifestyle','Entertainment','Community'],
+      kategoriList:['Edukasi','Promosi','Hiburan','Inspirasi','Testimoni','Komunitas','Behind The Scene'],
+      objektivitasList:['Brand Awareness','Engagement','Traffic','Leads','Sales','Retention'],
+      goalsList:['Tambah Followers','Naikkan Engagement','Tingkatkan Penjualan','Kunjungan Website','Simpan Konten','Share Konten'],
       campaignTags:['Payday Sale','Merdeka Sale','Momentum Ramadhan'],
       picList:['Social Media'],
       bulanList:genBulans(),
@@ -538,21 +541,21 @@ function seedData(){
   var now=new Date();
   function iso(off){ return toISO(addDays(now,off)); }
 
-  var c1=c({judul:'Tips Outfit untuk Pemula', deskripsi:'Konten edukasi gaya berpakaian sehari-hari yang relevan dengan audiens.', akun:'IG supersub.official', platform:'Instagram', format:'Reel', pillar:'Education', campaign:'', tanggalPublish:iso(0), jamPublish:'12:00', status:'PUBLISHED', pic:'Social Media', brief:'Edukasi langkah mix & match outfit sederhana.', script:'Opening hook -> 3 langkah -> contoh kostum -> CTA.', caption:'Gak perlu ribet, ini 3 tips outfit simpel!', cta:'Follow untuk tips harian', hashtag:'#ootd #fashiontips', asset:'bit.ly/outfittips'});
+  var c1=c({judul:'Tips Outfit untuk Pemula', deskripsi:'Konten edukasi gaya berpakaian sehari-hari yang relevan dengan audiens.', akun:'IG supersub.official', platform:'Instagram', format:'Reel', pillar:'Education', campaign:'', tanggalPublish:iso(0), jamPublish:'12:00', status:'PUBLISHED', pic:'Social Media', brief:'Edukasi langkah mix & match outfit sederhana.', script:'Opening hook -> 3 langkah -> contoh kostum -> CTA.', caption:'Gak perlu ribet, ini 3 tips outfit simpel!', cta:'Follow untuk tips harian', hashtag:'#ootd #fashiontips', asset:'bit.ly/outfittips', kategori:'Edukasi', objektivitas:'Engagement', goals:'Tambah Followers'});
   p(c1.id,{reach:24000, views:31000, likes:950, comments:120, shares:85, saves:120, leads:45, sales:12, insight:'Konten edukasi + gaya sehari-hari paling disukai audiens.'});
 
-  var c2=c({judul:'Product Highlight Sarung Jok', deskripsi:'Highlight fitur sarung jok SuperSub untuk kampanye Payday Sale.', akun:'IG supersub.official', platform:'Instagram', format:'Carousel', pillar:'Product', campaign:'Payday Sale', tanggalPublish:iso(1), jamPublish:'19:00', deadline:iso(0), status:'READY', pic:'Social Media', brief:'Rincian material jok DIY.', script:'Slide 1-5 fitur & harga promo.', caption:'Sarung jok favorite para riders, langsung cekindo.', cta:'Cek keranjang kuning sekarang!', hashtag:'#supersub #jokmotor', asset:''});
-  var c3=c({judul:'Behind The Scene Shooting', deskripsi:'BTS proses produksi konten baru.', akun:'TikTok supersub..sc', platform:'TikTok', format:'TikTok Video', pillar:'Lifestyle', campaign:'', tanggalPublish:iso(2), jamPublish:'18:00', deadline:iso(0), status:'READY', pic:'Social Media', brief:'Momen seru di hari shooting.', script:'Montage pendek + musik.', caption:'Serunya produksi hari ini!', cta:'Ikuti perjalanan kami', hashtag:'#bts #belakangpanggung', asset:''});
-  var c4=c({judul:'5 Alasan Pakai Sarung Jok', deskripsi:'Edukasi alasan memakai sarung jok.', akun:'IG supersub.union', platform:'Instagram', format:'Reel', pillar:'Education', campaign:'', tanggalPublish:iso(-1), jamPublish:'10:00', status:'PUBLISHED', pic:'Social Media', brief:'Manfaat utama sarung jok.', script:'List cepat 5 poin + visual.', caption:'Ini 5 alasan kenapa jok motor.', cta:'Save biar gak lupa', hashtag:'#tipsmotor', asset:''});
+  var c2=c({judul:'Product Highlight Sarung Jok', deskripsi:'Highlight fitur sarung jok SuperSub untuk kampanye Payday Sale.', akun:'IG supersub.official', platform:'Instagram', format:'Carousel', pillar:'Product', campaign:'Payday Sale', tanggalPublish:iso(1), jamPublish:'19:00', deadline:iso(0), status:'READY', pic:'Social Media', brief:'Rincian material jok DIY.', script:'Slide 1-5 fitur & harga promo.', caption:'Sarung jok favorite para riders, langsung cekindo.', cta:'Cek keranjang kuning sekarang!', hashtag:'#supersub #jokmotor', asset:'', kategori:'Promosi', objektivitas:'Sales', goals:'Tingkatkan Penjualan'});
+  var c3=c({judul:'Behind The Scene Shooting', deskripsi:'BTS proses produksi konten baru.', akun:'TikTok supersub..sc', platform:'TikTok', format:'TikTok Video', pillar:'Lifestyle', campaign:'', tanggalPublish:iso(2), jamPublish:'18:00', deadline:iso(0), status:'READY', pic:'Social Media', brief:'Momen seru di hari shooting.', script:'Montage pendek + musik.', caption:'Serunya produksi hari ini!', cta:'Ikuti perjalanan kami', hashtag:'#bts #belakangpanggung', asset:'', kategori:'Behind The Scene', objektivitas:'Brand Awareness', goals:'Naikkan Engagement'});
+  var c4=c({judul:'5 Alasan Pakai Sarung Jok', deskripsi:'Edukasi alasan memakai sarung jok.', akun:'IG supersub.union', platform:'Instagram', format:'Reel', pillar:'Education', campaign:'', tanggalPublish:iso(-1), jamPublish:'10:00', status:'PUBLISHED', pic:'Social Media', brief:'Manfaat utama sarung jok.', script:'List cepat 5 poin + visual.', caption:'Ini 5 alasan kenapa jok motor.', cta:'Save biar gak lupa', hashtag:'#tipsmotor', asset:'', kategori:'Edukasi', objektivitas:'Engagement', goals:'Simpan Konten'});
   p(c4.id,{reach:18000, views:20000, likes:700, comments:80, shares:60, saves:85, leads:32, sales:8, insight:'Reach bagus untuk konten edukasi pendek.'});
-  var c5=c({judul:'Promo Hard Selling Payday', deskripsi:'Penawaran keras produk saat payday.', akun:'IG supersub.official', platform:'Instagram', format:'Static', pillar:'Product', campaign:'Payday Sale', tanggalPublish:iso(0), jamPublish:'09:00', status:'PUBLISHED', pic:'Social Media', brief:'Poster promo diskon.', caption:'DISKON 30% hanya hari ini!', cta:'Link di bio', hashtag:'#paydaysale', asset:''});
+  var c5=c({judul:'Promo Hard Selling Payday', deskripsi:'Penawaran keras produk saat payday.', akun:'IG supersub.official', platform:'Instagram', format:'Static', pillar:'Product', campaign:'Payday Sale', tanggalPublish:iso(0), jamPublish:'09:00', status:'PUBLISHED', pic:'Social Media', brief:'Poster promo diskon.', caption:'DISKON 30% hanya hari ini!', cta:'Link di bio', hashtag:'#paydaysale', asset:'', kategori:'Promosi', objektivitas:'Sales', goals:'Tingkatkan Penjualan'});
   p(c5.id,{reach:4000, views:5100, likes:140, comments:22, shares:15, saves:30, leads:10, sales:4, insight:'Hard selling kurang cocok, engagement menurun.'});
-  var c6=c({judul:'Unboxing Produk Baru', deskripsi:'Unboxing produk edisi terbaru.', akun:'TikTok supersubseatcover', platform:'TikTok', format:'TikTok Video', pillar:'Entertainment', campaign:'Merdeka Sale', tanggalPublish:iso(3), jamPublish:'17:00', deadline:iso(1), status:'EDITING', pic:'Social Media', brief:'Reaction unboxing + first impression.', script:'Opening -> buka kotak -> detail produk.', caption:'Akhirnya sampai juga!', cta:'Mau produk ini?', hashtag:'#unboxing #supersub', asset:''});
-  var c7=c({judul:'Tips Merawat Jok Kulit', deskripsi:'Cara merawat jok kulit agar awet.', akun:'IG supersub.official', platform:'Instagram', format:'Carousel', pillar:'Education', campaign:'', tanggalPublish:iso(4), jamPublish:'13:00', status:'SCRIPT', pic:'Social Media', brief:'Perawatan rutin.', script:'5 slide tips.', caption:'Jok kulit awet kalau begini...', cta:'Simpan tips ini', hashtag:'#rawatjok', asset:''});
-  var c8=c({judul:'Live Q&A Komunitas Riders', deskripsi:'Sesi tanya jawab langsung komunitas.', akun:'IG supersub.official', platform:'Instagram', format:'Live', pillar:'Community', campaign:'', tanggalPublish:iso(5), jamPublish:'19:00', status:'IDEA', pic:'Social Media', brief:'Konsep sesi live.', script:'Q&A + giveaway kecil.', caption:'Siap-siap live sore nanti!', cta:'Set reminder di story', hashtag:'#supersubcommunity', asset:''});
-  var c9=c({judul:'Testimoni Customer Setia', deskripsi:'Ulasan pelanggan setia SuperSub.', akun:'IG supersub.union', platform:'Facebook', format:'Static', pillar:'Community', campaign:'', tanggalPublish:iso(-2), jamPublish:'15:00', status:'PUBLISHED', pic:'Social Media', brief:'Quote pelanggan + foto produk.', script:'Desain kartu testimoni.', caption:'Beneran puas pakai SuperSub!', cta:'Share pengalamanmu', hashtag:'#testimoni', asset:''});
+  var c6=c({judul:'Unboxing Produk Baru', deskripsi:'Unboxing produk edisi terbaru.', akun:'TikTok supersubseatcover', platform:'TikTok', format:'TikTok Video', pillar:'Entertainment', campaign:'Merdeka Sale', tanggalPublish:iso(3), jamPublish:'17:00', deadline:iso(1), status:'EDITING', pic:'Social Media', brief:'Reaction unboxing + first impression.', script:'Opening -> buka kotak -> detail produk.', caption:'Akhirnya sampai juga!', cta:'Mau produk ini?', hashtag:'#unboxing #supersub', asset:'', kategori:'Hiburan', objektivitas:'Brand Awareness', goals:'Naikkan Engagement'});
+  var c7=c({judul:'Tips Merawat Jok Kulit', deskripsi:'Cara merawat jok kulit agar awet.', akun:'IG supersub.official', platform:'Instagram', format:'Carousel', pillar:'Education', campaign:'', tanggalPublish:iso(4), jamPublish:'13:00', status:'SCRIPT', pic:'Social Media', brief:'Perawatan rutin.', script:'5 slide tips.', caption:'Jok kulit awet kalau begini...', cta:'Simpan tips ini', hashtag:'#rawatjok', asset:'', kategori:'Edukasi', objektivitas:'Traffic', goals:'Simpan Konten'});
+  var c8=c({judul:'Live Q&A Komunitas Riders', deskripsi:'Sesi tanya jawab langsung komunitas.', akun:'IG supersub.official', platform:'Instagram', format:'Live', pillar:'Community', campaign:'', tanggalPublish:iso(5), jamPublish:'19:00', status:'IDEA', pic:'Social Media', brief:'Konsep sesi live.', script:'Q&A + giveaway kecil.', caption:'Siap-siap live sore nanti!', cta:'Set reminder di story', hashtag:'#supersubcommunity', asset:'', kategori:'Komunitas', objektivitas:'Engagement', goals:'Naikkan Engagement'});
+  var c9=c({judul:'Testimoni Customer Setia', deskripsi:'Ulasan pelanggan setia SuperSub.', akun:'IG supersub.union', platform:'Facebook', format:'Static', pillar:'Community', campaign:'', tanggalPublish:iso(-2), jamPublish:'15:00', status:'PUBLISHED', pic:'Social Media', brief:'Quote pelanggan + foto produk.', script:'Desain kartu testimoni.', caption:'Beneran puas pakai SuperSub!', cta:'Share pengalamanmu', hashtag:'#testimoni', asset:'', kategori:'Testimoni', objektivitas:'Sales', goals:'Tingkatkan Penjualan'});
   p(c9.id,{reach:5200, views:5800, likes:320, comments:40, shares:60, saves:18, leads:8, sales:3, insight:'Testimoni meningkatkan kepercayaan dan share.'});
-  var c10=c({judul:'Behind The Scene #2', deskripsi:'BTS lanjutan produksi konten.', akun:'TikTok supersub..sc', platform:'TikTok', format:'TikTok Video', pillar:'Lifestyle', campaign:'', tanggalPublish:iso(1), jamPublish:'19:00', status:'REVIEW', pic:'Social Media', brief:'Hari kedua shooting.', script:'Montage + bloopers.', caption:'Bloopers dikit gpp kan?', cta:'Tonton sampai habis', hashtag:'#supersubfamily', asset:''});
+  var c10=c({judul:'Behind The Scene #2', deskripsi:'BTS lanjutan produksi konten.', akun:'TikTok supersub..sc', platform:'TikTok', format:'TikTok Video', pillar:'Lifestyle', campaign:'', tanggalPublish:iso(1), jamPublish:'19:00', status:'REVIEW', pic:'Social Media', brief:'Hari kedua shooting.', script:'Montage + bloopers.', caption:'Bloopers dikit gpp kan?', cta:'Tonton sampai habis', hashtag:'#supersubfamily', asset:'', kategori:'Behind The Scene', objektivitas:'Brand Awareness', goals:'Naikkan Engagement'});
 
   t({task:'Approve konten Behind The Scene #2', contentId:c10.id, deadline:iso(0), pic:'Social Media', priority:'Urgent', status:'Review'});
   t({task:'Selesaikan caption & CTA Product Highlight', contentId:c2.id, deadline:iso(0), pic:'Social Media', priority:'High', status:'In Progress'});
@@ -596,6 +599,9 @@ function loadDB(){
       if(!Array.isArray(DB.followersAnalytics)) DB.followersAnalytics=[];
       if(!DB.settings.kpi||typeof DB.settings.kpi!=='object') DB.settings.kpi=base.settings.kpi;
       else DB.settings.kpi=Object.assign(base.settings.kpi,DB.settings.kpi);
+      ['kategoriList','objektivitasList','goalsList'].forEach(function(k){
+        if(!Array.isArray(DB.settings[k])||DB.settings[k].length===0) DB.settings[k]=base.settings[k].slice();
+      });
       var any=(DB.content&&DB.content.length)||(DB.performance&&DB.performance.length)||(DB.followersAnalytics&&DB.followersAnalytics.length)||(DB.tasks&&DB.tasks.length);
       if(!any){ DB=seedData(); } /* data lama kosong/rusak -> muat ulang contoh */
       persist();
@@ -642,7 +648,7 @@ function importWorkspaceData(file){
    ========================================================= */
 let currentView='dashboard';
 let dashFilter={periode:'minggu-ini', akun:'Semua Akun'};
-let contentFilter={platform:'Semua Platform', pillar:'Semua Pillar', campaign:'Semua Campaign', status:'Semua Status', pic:'Semua PIC'};
+let contentFilter={platform:'Semua Platform', pillar:'Semua Pillar', kategori:'Semua Kategori', campaign:'Semua Campaign', status:'Semua Status', pic:'Semua PIC'};
 let pubMode='calendar';
 let pubCal={y:0,m:0}; // set on init
 let anFilter={periode:'bulan-ini', akun:'Semua Akun'};
@@ -786,6 +792,9 @@ function openContentModal(cid){
         <div class="fg"><label>Akun</label><select id="f-akun"><option value="" ${!c.akun?'selected':''}>—</option>${akSel.filter(a=>a!=='Semua Akun').map(a=>`<option ${c.akun===a?'selected':''}>${esc(a)}</option>`).join('')}</select></div>
         <div class="fg"><label>Format</label><select id="f-format"><option value="" ${!c.format?'selected':''}>—</option>${DB.settings.formatList.map(p=>`<option ${c.format===p?'selected':''}>${esc(p)}</option>`).join('')}</select></div>
         <div class="fg"><label>Content Pillar</label><select id="f-pillar"><option value="" ${!c.pillar?'selected':''}>—</option>${DB.settings.pillarList.map(p=>`<option ${c.pillar===p?'selected':''}>${esc(p)}</option>`).join('')}</select></div>
+        <div class="fg"><label>Kategori Konten</label><select id="f-kategori"><option value="" ${!c.kategori?'selected':''}>—</option>${(DB.settings.kategoriList||[]).map(p=>`<option ${c.kategori===p?'selected':''}>${esc(p)}</option>`).join('')}</select></div>
+        <div class="fg"><label>Objektivitas</label><select id="f-objektivitas"><option value="" ${!c.objektivitas?'selected':''}>—</option>${(DB.settings.objektivitasList||[]).map(p=>`<option ${c.objektivitas===p?'selected':''}>${esc(p)}</option>`).join('')}</select></div>
+        <div class="fg"><label>Goals</label><select id="f-goals"><option value="" ${!c.goals?'selected':''}>—</option>${(DB.settings.goalsList||[]).map(p=>`<option ${c.goals===p?'selected':''}>${esc(p)}</option>`).join('')}</select></div>
         <div class="fg"><label>Campaign (tag)</label><select id="f-campaign"><option value="" ${!c.campaign?'selected':''}>—</option>${DB.settings.campaignTags.map(p=>`<option ${c.campaign===p?'selected':''}>${esc(p)}</option>`).join('')}</select></div>
         <div class="fg"><label>Tanggal Publish</label><input type="date" id="f-tanggal" value="${esc(c.tanggalPublish||'')}"></div>
         <div class="fg"><label>Jam Publish</label><input type="time" id="f-jam" value="${esc(c.jamPublish||'')}"></div>
@@ -829,6 +838,9 @@ function saveContentModal(){
     akun:v('f-akun'),
     format:v('f-format'),
     pillar:v('f-pillar'),
+    kategori:v('f-kategori'),
+    objektivitas:v('f-objektivitas'),
+    goals:v('f-goals'),
     campaign:v('f-campaign'),
     tanggalPublish:v('f-tanggal'),
     jamPublish:v('f-jam'),
@@ -1541,19 +1553,23 @@ function renderContentPlan(){
   rows=rows.filter(c=>
     (f.platform==='Semua Platform'||c.platform===f.platform) &&
     (f.pillar==='Semua Pillar'||c.pillar===f.pillar) &&
+    (f.kategori==='Semua Kategori'||c.kategori===f.kategori) &&
     (f.campaign==='Semua Campaign'||c.campaign===f.campaign) &&
     (f.status==='Semua Status'||(STATUS_LABEL[c.status]||'')===f.status) &&
     (f.pic==='Semua PIC'||c.pic===f.pic)
   );
   var sel=(list,cur,allLabel)=>`<option value="${allLabel}" ${cur===allLabel?'selected':''}>${allLabel}</option>`+list.map(x=>`<option ${cur===x?'selected':''}>${esc(x)}</option>`).join('');
   var body = rows.length===0
-    ? `<tr class="empty-row"><td colspan="9"><div class="empty" style="border:none;"><div class="big">📭</div>Tidak ada konten. Klik "+ Tambah Konten".</div></td></tr>`
+    ? `<tr class="empty-row"><td colspan="12"><div class="empty" style="border:none;"><div class="big">📭</div>Tidak ada konten. Klik "+ Tambah Konten".</div></td></tr>`
     : rows.map(c=>`<tr class="row-click" data-cid="${c.id}">
         <td class="ts">${esc(c.tanggalPublish||'—')}</td>
         <td><strong>${esc(c.judul)}</strong></td>
         <td>${esc(c.platform||'—')}</td>
         <td>${esc(c.format||'—')}</td>
         <td>${esc(c.pillar||'—')}</td>
+        <td>${c.kategori?`<span class="badge badge-neutral">${esc(c.kategori)}</span>`:'<span class="cell-muted">—</span>'}</td>
+        <td>${esc(c.objektivitas||'—')}</td>
+        <td>${esc(c.goals||'—')}</td>
         <td>${c.campaign?`<span class="badge badge-warn">${esc(c.campaign)}</span>`:'<span class="cell-muted">—</span>'}</td>
         <td><span class="badge ${statusCls(c.status)}">${esc(STATUS_LABEL[c.status]||c.status)}</span></td>
         <td>${esc(c.pic||'—')}</td>
@@ -1574,19 +1590,20 @@ function renderContentPlan(){
       <div class="filter-chip" style="border:none;padding:0;flex-wrap:wrap;gap:10px;display:flex;">
         <label>Platform</label><select id="cf-platform" style="border:1px solid var(--line);border-radius:6px;padding:6px 8px;">${sel(DB.settings.platformList,f.platform,'Semua Platform')}</select>
         <label>Pillar</label><select id="cf-pillar" style="border:1px solid var(--line);border-radius:6px;padding:6px 8px;">${sel(DB.settings.pillarList,f.pillar,'Semua Pillar')}</select>
+        <label>Kategori</label><select id="cf-kategori" style="border:1px solid var(--line);border-radius:6px;padding:6px 8px;">${sel(DB.settings.kategoriList||[],f.kategori,'Semua Kategori')}</select>
         <label>Campaign</label><select id="cf-campaign" style="border:1px solid var(--line);border-radius:6px;padding:6px 8px;">${sel(DB.settings.campaignTags,f.campaign,'Semua Campaign')}</select>
         <label>Status</label><select id="cf-status" style="border:1px solid var(--line);border-radius:6px;padding:6px 8px;">${sel(STATUS_KEYS.map(s=>STATUS_LABEL[s]),f.status,'Semua Status')}</select>
         <label>PIC</label><select id="cf-pic" style="border:1px solid var(--line);border-radius:6px;padding:6px 8px;">${sel(DB.settings.picList,f.pic,'Semua PIC')}</select>
       </div>
     </div>
     <div class="table-wrap"><table>
-      <thead><tr><th>Tanggal</th><th>Judul Konten</th><th>Platform</th><th>Format</th><th>Content Pillar</th><th>Campaign</th><th>Status</th><th>PIC</th><th class="col-pin">Aksi</th></tr></thead>
+      <thead><tr><th>Tanggal</th><th>Judul Konten</th><th>Platform</th><th>Format</th><th>Content Pillar</th><th>Kategori Konten</th><th>Objektivitas</th><th>Goals</th><th>Campaign</th><th>Status</th><th>PIC</th><th class="col-pin">Aksi</th></tr></thead>
       <tbody id="cp-body">${body}</tbody>
     </table></div>
     <div class="cell-muted" style="margin-top:10px;">Satu baris = satu konten. Klik "Buka" untuk melihat detail & checklist produksi.</div>
   `;
   $('cp-add').onclick=()=>openContentModal(null);
-  ['platform','pillar','campaign','status','pic'].forEach(k=>{
+  ['platform','pillar','kategori','campaign','status','pic'].forEach(k=>{
     $('cf-'+k).onchange=e=>{ contentFilter[k==='campaign'?'campaign':k]=e.target.value; renderContentPlan(); };
   });
   el.querySelectorAll('[data-view-c]').forEach(b=>b.onclick=()=>openContentModal(b.dataset.viewC));
@@ -1700,7 +1717,7 @@ function renderCal(host){
     var chips=items.slice(0,5).map(c=>{
       var ps=pubStatusOf(c);
       var cls= ps==='Published'?'pub':ps==='Scheduled'?'sch':ps==='Ready'?'ready':ps==='Failed'?'failed':'draft';
-      return `<span class="cal-chip ${cls}" data-open-c="${c.id}">${c.jamPublish?c.jamPublish+' ':''}${esc(c.judul)}</span>`;
+      return `<span class="cal-chip ${cls}" data-open-c="${c.id}" title="Kategori: ${esc(c.kategori||'—')} · Objektivitas: ${esc(c.objektivitas||'—')} · Goals: ${esc(c.goals||'—')}">${c.jamPublish?c.jamPublish+' ':''}${esc(c.judul)}</span>`;
     }).join('');
     var extra = items.length>5?`<span class="cell-muted" style="font-size:10.5px;">+${items.length-5} lain</span>`:'';
     cells+=`<div class="cal-cell ${inMonth?'':'out'} ${iso===today?'today':''}">
@@ -1717,6 +1734,11 @@ function renderCal(host){
       <div class="pt">
         <div class="tt">${esc(c.judul)}</div>
         <div class="meta">${esc(c.platform||'—')} · ${esc(c.format||'—')} · <span class="badge ${statusCls(c.status)}">${esc(ps)}</span></div>
+        <div class="meta" style="margin-top:3px;display:flex;gap:12px;flex-wrap:wrap;">
+          <span><strong>Kategori:</strong> ${esc(c.kategori||'—')}</span>
+          <span><strong>Objektivitas:</strong> ${esc(c.objektivitas||'—')}</span>
+          <span><strong>Goals:</strong> ${esc(c.goals||'—')}</span>
+        </div>
       </div>
       <div style="display:flex;gap:6px;flex-wrap:wrap;">
         ${(ps==='Ready'||ps==='Draft')?'<button class="btn btn-outline btn-sm" data-sch="'+c.id+'">Schedule</button>':''}
@@ -1751,7 +1773,7 @@ function renderCal(host){
 
 function renderPubTable(host){
   var rows=DB.content.slice().filter(c=>c.tanggalPublish).sort((a,b)=>(a.tanggalPublish+' '+a.jamPublish).localeCompare(b.tanggalPublish+' '+b.jamPublish));
-  var body=rows.length===0?`<tr><td colspan="6"><div class="empty" style="border:none;">Belum ada jadwal.</div></td></tr>`
+  var body=rows.length===0?`<tr><td colspan="9"><div class="empty" style="border:none;">Belum ada jadwal.</div></td></tr>`
   : rows.map(c=>{
     var ps=pubStatusOf(c);
     return `<tr>
@@ -1759,6 +1781,9 @@ function renderPubTable(host){
       <td class="ts">${esc(c.jamPublish||'—')}</td>
       <td><strong>${esc(c.judul)}</strong></td>
       <td>${esc(c.platform||'—')}</td>
+      <td>${esc(c.kategori||'—')}</td>
+      <td>${esc(c.objektivitas||'—')}</td>
+      <td>${esc(c.goals||'—')}</td>
       <td><span class="badge ${statusCls(c.status)}">${esc(ps)}</span></td>
       <td class="actions">
         ${(ps==='Ready'||ps==='Draft')?'<button class="btn btn-outline btn-sm" data-sch="'+c.id+'">Schedule</button>':''}
@@ -1769,7 +1794,7 @@ function renderPubTable(host){
     </tr>`;
   }).join('');
   host.innerHTML=`<div class="table-wrap"><table>
-    <thead><tr><th>Tanggal</th><th>Jam</th><th>Konten</th><th>Platform</th><th>Status</th><th class="col-pin">Aksi</th></tr></thead>
+    <thead><tr><th>Tanggal</th><th>Jam</th><th>Konten</th><th>Platform</th><th>Kategori</th><th>Objektivitas</th><th>Goals</th><th>Status</th><th class="col-pin">Aksi</th></tr></thead>
     <tbody>${body}</tbody>
   </table></div>`;
   host.querySelectorAll('[data-open-c-view]').forEach(b=>b.onclick=()=>openContentModal(b.dataset.openCView));
@@ -1795,6 +1820,11 @@ function openScheduleModal(cid){
     <div class="modal-head"><h3>Schedule Konten</h3><button class="modal-x" data-close>✕</button></div>
     <div class="modal-body">
       <p class="cell-muted" style="margin-top:0;">Atur jadwal untuk konten <strong>${esc(c.judul)}</strong>. Status berubah menjadi Scheduled setelah dijadwalkan.</p>
+      <div class="card card-pad" style="margin-bottom:12px;display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;">
+        <div><strong>Kategori Konten</strong><br>${esc(c.kategori||'—')}</div>
+        <div><strong>Objektivitas</strong><br>${esc(c.objektivitas||'—')}</div>
+        <div><strong>Goals</strong><br>${esc(c.goals||'—')}</div>
+      </div>
       <div class="form-grid">
         <div class="fg"><label>Tanggal Publish</label><input type="date" id="sch-tanggal" value="${esc(c.tanggalPublish||'')}"></div>
         <div class="fg"><label>Jam Publish</label><input type="time" id="sch-jam" value="${esc(c.jamPublish||'')}"></div>
@@ -2355,6 +2385,9 @@ function renderSettings(){
     ${listBlock('Platform', 'platform', s.platformList, 'cth: Instagram')}
     ${listBlock('Format', 'format', s.formatList, 'cth: Reel')}
     ${listBlock('Content Pillar', 'pillar', s.pillarList, 'cth: Education')}
+    ${listBlock('Kategori Konten', 'kategori', s.kategoriList||[], 'cth: Edukasi')}
+    ${listBlock('Objektivitas', 'objektivitas', s.objektivitasList||[], 'cth: Engagement')}
+    ${listBlock('Goals', 'goals', s.goalsList||[], 'cth: Tambah Followers')}
     ${listBlock('Campaign (tag)', 'campaign', s.campaignTags, 'cth: Payday Sale')}
     ${listBlock('PIC', 'pic', s.picList, 'cth: Social Media')}
   `;
@@ -2376,7 +2409,7 @@ function renderSettings(){
     btn.onclick=function(){
       var k=btn.dataset.add, inp=$(k+'-in'), val=inp.value.trim();
       if(!val) return;
-      var map={akun:'akunList',platform:'platformList',format:'formatList',pillar:'pillarList',campaign:'campaignTags',pic:'picList'};
+      var map={akun:'akunList',platform:'platformList',format:'formatList',pillar:'pillarList',kategori:'kategoriList',objektivitas:'objektivitasList',goals:'goalsList',campaign:'campaignTags',pic:'picList'};
       var arr=s[map[k]];
       if(arr.indexOf(val)===-1){ arr.push(val); persist(); renderSettings(); }
     };
@@ -2384,7 +2417,7 @@ function renderSettings(){
   el.querySelectorAll('[data-rm]').forEach(btn=>{
     btn.onclick=function(){
       var k=btn.dataset.rm, val=btn.dataset.val;
-      var map={akun:'akunList',platform:'platformList',format:'formatList',pillar:'pillarList',campaign:'campaignTags',pic:'picList'};
+      var map={akun:'akunList',platform:'platformList',format:'formatList',pillar:'pillarList',kategori:'kategoriList',objektivitas:'objektivitasList',goals:'goalsList',campaign:'campaignTags',pic:'picList'};
       s[map[k]]=s[map[k]].filter(x=>x!==val);
       persist(); renderSettings();
     };
